@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "lint": "textlint --config .textlintrc thesis.tex contents/**/*.tex"
+  },
+  "dependencies": {
+    "textlint": "^16.1.4",
+    "textlint-plugin-latex2e": "^1.2.1",
+    "textlint-rule-preset-ja-engineering-paper": "^1.0.4"
+  },
+  "overrides": {
+    "textlint": {
+      "glob": "^14.0.2"
+    }
+  }
+}
