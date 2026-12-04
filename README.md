@@ -37,10 +37,17 @@
 
 ## 環境起動
 
+TeX Live 環境のイメージは GitHub Actions でビルドし，GitHub Container Registry（`ghcr.io/ari-show/master-thesis`）に公開しています．手元でビルドする必要はありません（amd64 / Apple Silicon の arm64 両対応）．
+
 ```bash
+# ビルド済みイメージを取得する（初回・Dockerfile 更新後）
+docker compose pull
+
 # コンテナを起動してシェルに入る
 docker compose run --rm texlive bash
 ```
+
+`Dockerfile`，`package.json`，`package-lock.json` を変更して main に push すると，`.github/workflows/docker-image.yml` がイメージを再ビルドして `latest` タグを更新します．Dockerfile の変更を手元で試す場合は `docker compose build` でローカルビルドできます．
 
 ## PDF の生成
 
