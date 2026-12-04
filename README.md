@@ -37,7 +37,7 @@
 
 ## 環境起動
 
-TeX Live 環境のイメージは GitHub Actions でビルドし，GitHub Container Registry（`ghcr.io/ari-show/master-thesis`）に公開しています．手元でビルドする必要はありません（amd64 / Apple Silicon の arm64 両対応）．
+TeX Live 環境のイメージは GitHub Actions でビルドし，GitHub Container Registry（`ghcr.io/ari-show/master-thesis`）に公開しています．手元でビルドする必要はありません．イメージは Apple Silicon（M チップ）の Mac 向けに arm64 のみ提供しています．
 
 ```bash
 # ビルド済みイメージを取得する（初回・Dockerfile 更新後）
