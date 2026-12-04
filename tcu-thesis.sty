@@ -76,19 +76,19 @@
 \def\ecurtime{{\number\curhour:\number\curmin}}
 
 % University
-\def\university{東京都市大学}
+\def\university{東京都市大学大学院}
 
 % Student Number
 \def\studentnumberstr{20XXXXXX}
 \newcommand{\studentnumber}[1]{\def\studentnumberstr{#1}}
 
 % Supervisor
-\def\supervisor{指導教員名}
+\def\supervisor{三川 健太}
 
 % Thesis Type
-\def\jdoctitle{20XX年度 卒業研究論文}
+\def\jdoctitle{20XX年度修士論文}
 \def\jdoctype{論文}
-\def\jdocname{学士論文}
+\def\jdocname{修士論文}
 \def\edoctitle{Not Defined}
 \def\docidprefix{}
 \def\edoctitleacronym{}
@@ -128,14 +128,14 @@
 \newcommand{\department}[1]{
         \def\departmentstr{#1}
         \def\media{1}
-	\def\jdepartmentstr{\ifcase\departmentstr\or{メディア情報学部}\fi}
+	\def\jdepartmentstr{\ifcase\departmentstr\or{環境情報学研究科}\fi}
 	\def\edepartmentstr{\ifcase\departmentstr\or{Not Defined}\fi}
 }
 
 \newcommand{\course}[1]{
         \def\coursestr{#1}
         \def\jsys{1}
-        \def\jcoursestr{\ifcase\coursestr\or{情報システム学科}\fi}
+        \def\jcoursestr{\ifcase\coursestr\or{環境情報学専攻情報システム領域}\fi}
         \def\ecoursestr{\ifcase\coursestr\or{Not Defined}\fi}
 }
 
@@ -192,23 +192,25 @@
         \newpage
         \thispagestyle{empty}
         \if\isfinal\yes
-                % NAIST D論の名残，論文IDを記載している
-                {\raggedleft
-                        \normalsize \docidprefix\edoctitleacronym\studentnumberstr \\
-                }
-                \vspace*{9truemm}
+                % 修士論文の表紙: 論文ID は表示せず，英語題目と学籍番号を記載する
+                \vspace*{4truemm}
                 \begin{center}
                         \Large\bf\jdoctitle
                 \end{center}
-                \vspace*{27truemm}
+                \vspace*{24truemm}
                 \begin{center}
                         \Large\bf\titlestr
                 \end{center}
-                \vspace*{18truemm}
+                \vspace{2mm}
                 \begin{center}
+                        \Large\bf\etitlestr
+                \end{center}
+                \vspace*{15truemm}
+                \begin{center}
+                        \studentnumberstr\\
                         \Large\authorstr
                 \end{center}
-                \vspace*{41truemm}
+                \vspace*{18truemm}
                 \begin{center}
                         \datestr
                 \end{center}

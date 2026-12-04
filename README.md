@@ -1,6 +1,6 @@
 # TeX Templates
 
-東京都市大学の卒業論文向け LaTeX テンプレートです．upLaTeX，BibTeX，VS Code Dev Containers，textlint を使える構成にしています．
+東京都市大学大学院 環境情報学研究科の修士論文向け LaTeX テンプレートです．upLaTeX，BibTeX，VS Code Dev Containers，textlint を使える構成にしています．
 
 ## ディレクトリ構成
 
@@ -17,20 +17,20 @@
 │   ├── 06_consideration.tex : 考察
 │   ├── 07_conclusion.tex : 結論
 │   ├── 08_acknowledgements.tex : 謝辞
-│   ├── appendix.tex : 付録
-│   └── cover.tex : 表紙
+│   └── appendix.tex : 付録
 ├── images/ : 図を配置する
 ├── src/ : ソースコードを配置する
 ├── latexmkrc : LaTeX 環境やコンパイルなどの設定ファイル
 ├── proceedings.bib : 学会名などの BibTeX マクロ
 ├── ref.bib : 参考文献を記述する
+├── tcu-thesis.sty : 表紙・内容梗概・余白などのレイアウト定義
 └── thesis.tex : メインファイル
 ```
 
 ## 使い始める
 
-1. `thesis.tex` のタイトル，氏名，学籍番号，提出日を変更する．
-2. `contents/cover.tex` の表紙情報を変更する．
+1. `thesis.tex` の日本語・英語題目，氏名，学籍番号，提出日，キーワード，内容梗概を変更する．
+2. 年度・指導教員・所属は `tcu-thesis.sty` の `\jdoctitle`，`\supervisor`，`\jdepartmentstr`，`\jcoursestr` を変更する．
 3. `contents/` 配下の各章に本文を書く．
 4. 図は `images/` に配置する．
 5. 参考文献は `ref.bib` に追加する．
