@@ -1,9 +1,15 @@
 services:
   texlive:
+    # GitHub Actions でビルドしたイメージ（Apple Silicon 向け arm64）を GHCR から取得する
+    image: ghcr.io/ari-show/master-thesis:latest
+    pull_policy: missing
+    # Dockerfile を手元で変更して試す場合は `docker compose build` でローカルビルドできる
     build: .
     container_name: texlive-jp
     volumes:
       - ./:/work
+      # イメージ内の textlint（/work/node_modules）がマウントで隠れないようにする
+      - /work/node_modules
     working_dir: /work
     # インタラクティブモードを維持
     tty: true
