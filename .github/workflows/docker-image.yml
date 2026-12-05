@@ -11,12 +11,14 @@ on:
       - Dockerfile
       - package.json
       - package-lock.json
+      - scripts/check-tex-deps.sh
       - .github/workflows/docker-image.yml
   pull_request:
     paths:
       - Dockerfile
       - package.json
       - package-lock.json
+      - scripts/check-tex-deps.sh
       - .github/workflows/docker-image.yml
   workflow_dispatch:
 
@@ -27,6 +29,7 @@ concurrency:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  TEST_TAG: master-thesis:test
 
 jobs:
   build:
@@ -35,26 +38,57 @@ jobs:
       contents: read
       packages: write
     steps:
-      # texlive-full は大きいため，ランナーの不要なツールを削除して容量を確保する
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          sudo docker image prune --all --force
-          df -h /
-
       - uses: actions/checkout@v7
 
       - uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
-        if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # キャッシュは GHCR の :buildcache タグに置く（GitHub Actions キャッシュの 10GB 上限を避ける）
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/arm64
+          load: true
+          tags: ${{ env.TEST_TAG }}
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:buildcache
+          cache-to: ${{ github.event_name != 'pull_request' && format('type=registry,ref={0}/{1}:buildcache,mode=max', env.REGISTRY, env.IMAGE_NAME) || '' }}
+
+      - name: Image size
+        run: docker image ls ${{ env.TEST_TAG }}
+
+      # 論文で使っているパッケージがイメージ内にすべてあるか確認する
+      - name: Check TeX dependencies
+        run: docker run --rm -v "$PWD:/work" ${{ env.TEST_TAG }} bash scripts/check-tex-deps.sh
+
+      # 実際に thesis.tex をコンパイルできるか確認する
+      - name: Compile thesis.tex
+        run: |
+          docker run --rm -v "$PWD:/work" ${{ env.TEST_TAG }} \
+            latexmk -interaction=nonstopmode -halt-on-error thesis.tex
+          ls -lh thesis.pdf
+
+      # リポジトリをマウントしても textlint が使えるか確認する（compose.yaml と同じマウント構成）
+      - name: Check textlint
+        run: |
+          docker run --rm -v "$PWD:/work" -v /work/node_modules ${{ env.TEST_TAG }} \
+            textlint --config .textlintrc README.md --format compact || [ $? -eq 1 ]
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: thesis-pdf
+          path: thesis.pdf
+          retention-days: 7
+
       - name: Docker meta
+        if: github.event_name != 'pull_request'
         id: meta
         uses: docker/metadata-action@v6
         with:
@@ -64,14 +98,14 @@ jobs:
             type=ref,event=branch
             type=sha
 
-      # PR ではビルド確認のみ行い，push しない
-      - name: Build and push
+      # テストを通ったイメージを push する（ビルドはキャッシュから再利用される）
+      - name: Push
+        if: github.event_name != 'pull_request'
         uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
+          push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:buildcache
