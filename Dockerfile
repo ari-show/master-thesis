@@ -12,14 +12,13 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 #   texlive-latex-extra      : その他よく使う追加パッケージ（今後の追加用）
 #   texlive-science          : algorithm, algorithmic など
 #   texlive-fonts-recommended: 標準的な欧文フォント
-#   fonts-haranoaji          : 和文フォント（PDF に埋め込むため kanji-config-updmap-sys で設定）
+#   fonts-ipaexfont          : 和文フォント（PDF に埋め込むため kanji-config-updmap-sys で設定）
 # 足りないパッケージがある場合はここに追加するか，
 # `docker compose build --build-arg TEXLIVE_PACKAGES=texlive-full` で full 版を作れる．
 ARG TEXLIVE_PACKAGES="texlive-lang-japanese texlive-latex-recommended texlive-latex-extra texlive-science texlive-fonts-recommended texlive-plain-generic"
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ${TEXLIVE_PACKAGES} \
     latexmk \
-    fonts-haranoaji \
     fonts-ipafont \
     fonts-ipaexfont \
     poppler-utils \
@@ -31,7 +30,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip \
     git \
     make \
-    && kanji-config-updmap-sys haranoaji \
+    && kanji-config-updmap-sys ipaex \
+    && kanji-config-updmap-sys status \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
