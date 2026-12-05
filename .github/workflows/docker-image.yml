@@ -74,6 +74,14 @@ jobs:
             latexmk -interaction=nonstopmode -halt-on-error thesis.tex
           ls -lh thesis.pdf
 
+      # 提出用 PDF にはすべてのフォント（特に和文フォント）が埋め込まれている必要がある
+      - name: Check embedded fonts
+        run: |
+          docker run --rm -v "$PWD:/work" ${{ env.TEST_TAG }} pdffonts thesis.pdf | tee fonts.txt
+          if awk 'NR>2 && $(NF-4)!="yes"' fonts.txt | grep -q .; then
+            echo "::error::埋め込まれていないフォントがあります"; exit 1
+          fi
+
       # リポジトリをマウントしても textlint が使えるか確認する（compose.yaml と同じマウント構成）
       - name: Check textlint
         run: |
