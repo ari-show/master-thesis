@@ -4,6 +4,10 @@
 \usepackage{bm} % 太字の数式
 \usepackage{amssymb} % 数式
 \usepackage{amsmath} % 数式
+\usepackage{mathtools} % 数式（amsmath の拡張）
+\usepackage{algorithm} % アルゴリズム（フロート）
+\usepackage{algorithmic} % アルゴリズム（擬似コード）
+\usepackage{hhline} % 表の罫線
 \usepackage{float} % 図表の位置
 \usepackage{listings} % ソースコード
 \usepackage{color} % ソースコードの色付け
@@ -127,8 +131,9 @@
 \usepackage{cite} % 参考文献を [3,4]のようにまとめるのに便利．
 \usepackage{url} % urlを記載するときに使う．
 
-% 参考文献を引用された順で出力する
-\bibliographystyle{junsrt}
+% 参考文献を引用された順で出力する（IEEE 形式）
+% 日本語文献が多い場合は junsrt に変更してもよい
+\bibliographystyle{ieeetr}
 
 % 学籍番号
 \studentnumber{20XXXXXX}
@@ -154,21 +159,20 @@
 \smonth{1}
 \sday{1}
 
-% % キーワード５〜６個 (in LaTeX)
-% \keywords{キーワード1，キーワード2，キーワード3}
+% キーワード５〜６個 (in LaTeX)
+\keywords{キーワード1，キーワード2，キーワード3}
 
-% % 5 or 6 Keywords (in LaTeX)
-% \ekeywords{Keyword 1, Keyword 2, Keyword 3}
+% 5 or 6 Keywords (in LaTeX)
+\ekeywords{Keyword 1, Keyword 2, Keyword 3}
 
 % 内容梗概 (in LaTeX)
 %   Abstractは必須です．
 %   サンプルほど長々と書く必要はありません．
 %   注: 行の先頭が\\で始まらないようにすること．
-% \abstract{%
-% ここに内容梗概を記述する．
-% 研究背景，研究目的，提案内容，実験結果，結論を簡潔にまとめる．
-% 行の先頭が \\ で始まらないように注意する．
-% }
+\abstract{%
+ここに内容梗概を記述する．
+研究背景，研究目的，提案内容，実験結果，結論を簡潔にまとめる．
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%% document starts here %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -176,15 +180,14 @@
 %
 % 表紙 および アブストラクト
 %
-\input{contents/cover}
-\thispagestyle{empty}
-% \titlepage
-% \jabstractpage
+% 表紙・内容梗概は tcu-thesis.sty で定義（\title, \etitle, \author 等の設定値を使用）
+\titlepage
+\jabstractpage % 内容梗概（ページ番号はローマ数字）
+% \eabstractpage % 英文アブストラクトが必要な場合
 %
 % 目次
 %
 \clearpage
-\pagenumbering{roman} % ページ番号をローマ数字にする
 \tableofcontents
 \clearpage
 \newpage
