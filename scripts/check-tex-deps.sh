@@ -19,13 +19,21 @@ extract() { # $1: コマンド名, $2: 拡張子
     grep -v '^$' | sed "s/\$/.$2/" | sort -u
 }
 
+# upLaTeX / upBibTeX の探索パスで検索する（日本語用 .bst は upbibtex のパスにしかない）
+kpse() {
+  case "$1" in
+    *.bst) kpsewhich -progname=upbibtex -format=bst "$1" 2>/dev/null ;;
+    *)     kpsewhich -progname=uplatex "$1" 2>/dev/null ;;
+  esac
+}
+
 local_files=$(ls *.sty *.cls 2>/dev/null || true)
 missing=0
 check() {
   local f=$1
   if echo "$local_files" | grep -qx "$f"; then
     printf '  %-24s (local)\n' "$f"
-  elif path=$(kpsewhich "$f" 2>/dev/null) && [ -n "$path" ]; then
+  elif path=$(kpse "$f") && [ -n "$path" ]; then
     printf '  %-24s %s\n' "$f" "$path"
   else
     printf '  %-24s MISSING\n' "$f"
